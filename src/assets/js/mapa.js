@@ -17,6 +17,10 @@
       popupAnchor: [0, -15],
     });
 
+  // Pueblos tan cercanos que sus nombres se pisarían: el nombre va a un lado en vez de debajo.
+  const LADO = { sevares: "left", sorribas: "right", cadanes: "right", berbio: "left" };
+  const DESPLAZA = { left: [-14, 0], right: [14, 0], bottom: [0, 14] };
+
   const texto = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   document.querySelectorAll("[data-mapa]").forEach((caja) => {
@@ -46,6 +50,7 @@
       const lon = parseFloat(a.dataset.lon);
       const aprox = a.hasAttribute("data-aprox");
       const nombre = a.textContent.trim();
+      const lado = LADO[a.getAttribute("href").split("/").filter(Boolean).pop()] || "bottom";
       const marca = L.marker([lat, lon], {
         icon: icono(aprox),
         title: nombre,
@@ -59,12 +64,12 @@
         (una ? "" : '<a class="burbuja__enlace" href="' + a.getAttribute("href") + '">Ver la parroquia</a>')
       );
       // Etiqueta con el nombre, siempre visible, para no tener que adivinar qué marca es cada pueblo.
-      marca.bindTooltip(texto(nombre), { permanent: true, direction: "bottom", offset: [0, 14], className: "rotulo-iglesia" });
+      marca.bindTooltip(texto(nombre), { permanent: true, direction: lado, offset: DESPLAZA[lado], className: "rotulo-iglesia" });
       return [lat, lon];
     });
 
     if (una) mapa.setView(puntos[0], Number(caja.dataset.zoom) || 15);
-    else mapa.fitBounds(puntos, { padding: [18, 18] });
+    else mapa.fitBounds(puntos, { paddingTopLeft: [18, 18], paddingBottomRight: [18, 36] });
 
     // Con muchas iglesias juntas, los nombres se pisan: se ocultan si el mapa está muy alejado.
     const ajustarRotulos = () => caja.classList.toggle("mapa--lejos", !una && mapa.getZoom() < 11.5);

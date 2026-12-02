@@ -12,9 +12,9 @@
         '<path d="M32 4v8M28 8h8" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>' +
         '<path d="M22 60V28l10-12 10 12v32h-6V48a4 4 0 0 0-8 0v12z" fill="currentColor"/>' +
         '<path d="M8 60V40l14-8v28zM42 32l14 8v20H42z" fill="currentColor" opacity=".75"/></svg>',
-      iconSize: [40, 40],
-      iconAnchor: [20, 20],
-      popupAnchor: [0, -18],
+      iconSize: [34, 34],
+      iconAnchor: [17, 17],
+      popupAnchor: [0, -15],
     });
 
   const texto = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -59,7 +59,7 @@
         (una ? "" : '<a class="burbuja__enlace" href="' + a.getAttribute("href") + '">Ver la parroquia</a>')
       );
       // Etiqueta con el nombre, siempre visible, para no tener que adivinar qué marca es cada pueblo.
-      marca.bindTooltip(texto(nombre), { permanent: true, direction: "bottom", offset: [0, 16], className: "rotulo-iglesia" });
+      marca.bindTooltip(texto(nombre), { permanent: true, direction: "bottom", offset: [0, 14], className: "rotulo-iglesia" });
       return [lat, lon];
     });
 
@@ -67,7 +67,7 @@
     else mapa.fitBounds(puntos, { padding: [36, 36] });
 
     // Con muchas iglesias juntas, los nombres se pisan: se ocultan si el mapa está muy alejado.
-    const ajustarRotulos = () => caja.classList.toggle("mapa--lejos", !una && mapa.getZoom() < 11.5);
+    const ajustarRotulos = () => caja.classList.toggle("mapa--lejos", !una && mapa.getZoom() < 12);
     mapa.on("zoomend", ajustarRotulos);
     ajustarRotulos();
   });

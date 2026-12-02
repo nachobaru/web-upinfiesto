@@ -1,8 +1,9 @@
 Fuentes alojadas en la propia web (sin conexiones a terceros).
-Fraunces (github.com/undercasetype/Fraunces) y Figtree (github.com/erikdkennedy/figtree),
-ambas con licencia SIL Open Font License 1.1. Ficheros obtenidos de Fontsource.
+Libre Baskerville (github.com/impallari/Libre-Baskerville) y Figtree (github.com/erikdkennedy/figtree),
+ambas con licencia SIL Open Font License 1.1. Libre Baskerville obtenida de Google Fonts; Figtree, de Fontsource.
 
-Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) Fraunces-Italic[SOFT,WONK,opsz,wght].ttf: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+Libre Baskerville: Copyright 2012 The Libre Baskerville Project Authors (https://github.com/impallari/Libre-Baskerville)
+Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -541,7 +541,7 @@ a.lugar:hover { background: var(--verde-medio); border-color: var(--verde); colo
 .mapa { margin-block: 1.25rem 1rem; }
 .mapa__lienzo {
   display: none;
-  height: clamp(420px, 70vh, 620px);
+  height: clamp(360px, min(70vh, 105vw), 620px); /* en el móvil, casi cuadrado */
   border: 1px solid var(--linea);
   border-radius: var(--radio);
   box-shadow: var(--sombra);

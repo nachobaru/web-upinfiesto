@@ -32,6 +32,7 @@
 
     const mapa = L.map(lienzo, {
       scrollWheelZoom: false, // que la rueda del ratón siga bajando por la página
+      dragging: !L.Browser.mobile, // en el móvil, arrastrar con el dedo sigue bajando por la página…
       zoomSnap: 0.5,
       tap: true,
     });
@@ -75,5 +76,11 @@
     const ajustarRotulos = () => caja.classList.toggle("mapa--lejos", !una && mapa.getZoom() < 11.5);
     mapa.on("zoomend", ajustarRotulos);
     ajustarRotulos();
+
+    // …y solo se puede mover el mapa con el dedo después de acercarlo.
+    if (L.Browser.mobile) {
+      const inicial = mapa.getZoom();
+      mapa.on("zoomend", () => (mapa.getZoom() > inicial ? mapa.dragging.enable() : mapa.dragging.disable()));
+    }
   });
 })();

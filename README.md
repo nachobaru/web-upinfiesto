@@ -60,7 +60,9 @@ La web junta sola las misas que coinciden a la misma hora y escribe «De lunes a
 
 Cada parroquia es un fichero en `contenido/parroquias/`, cuyo nombre es su identificador (`slug`): minúsculas, sin tildes ni espacios. Su página se crea sola en `/parroquias/<slug>/`.
 
-Campos: `nombre`, `slug`, `templo`, `advocacion`, `fiestas`, `pueblo`, `historia`, `direccion`, `mapa`, `foto` y `fotoCredito`.
+Campos: `nombre`, `slug`, `templo`, `advocacion`, `fiestas`, `pueblo`, `historia`, `direccion`, `mapa`, `lat`, `lon`, `ubicacionAproximada`, `foto` y `fotoCredito`.
+
+`lat` y `lon` son la latitud y la longitud de la iglesia; con ellas aparece en el mapa de la página Parroquias y en un mapa pequeño en su ficha. Para sacarlas, en Google Maps pulsa con el botón derecho (o deja el dedo pulsado) sobre la iglesia: el primer renglón son los dos números, por ejemplo `43.34755, -5.36453`. Si la posición es solo el centro del pueblo, marca `ubicacionAproximada` y la marca sale con borde de puntos. Los mapas usan [Leaflet](https://leafletjs.com) (incluido en la web) y planos de OpenStreetMap: sin claves ni cookies.
 
 El botón «Ver la iglesia en Google Maps» busca «Iglesia <nombre>, Piloña, Asturias». Si no acierta con la iglesia, pega en `mapa` el enlace exacto: en Google Maps, abre la iglesia y pulsa **Compartir → Copiar enlace**.
 

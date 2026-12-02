@@ -47,3 +47,17 @@
   {%- endif %}
 </li>
 {%- endmacro %}
+
+{# Mapa de iglesias (OpenStreetMap + Leaflet, ver assets/js/mapa.js).
+   La lista de enlaces es la fuente de datos del mapa y, si el mapa no carga, se ve como lista normal. #}
+{% macro mapa(lista, titulo="Mapa de las iglesias de la Unidad Pastoral", zoom="") -%}
+{% set conSitio = [] %}{% for p in lista %}{% if p.lat and p.lon %}{% set conSitio = (conSitio.push(p), conSitio) %}{% endif %}{% endfor %}
+<div class="mapa{% if conSitio.length == 1 %} mapa--una{% endif %}" data-mapa{% if zoom %} data-zoom="{{ zoom }}"{% endif %}>
+  <div class="mapa__lienzo" role="region" aria-label="{{ titulo }}" tabindex="-1"></div>
+  <ul class="mapa__lista">
+    {%- for p in conSitio %}
+    <li><a href="/parroquias/{{ p.slug }}/" data-lat="{{ p.lat }}" data-lon="{{ p.lon }}" data-templo="{{ p.templo }}"{% if p.ubicacionAproximada %} data-aprox{% endif %}>{{ p.nombre }}</a></li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endmacro %}

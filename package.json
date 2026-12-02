@@ -9,6 +9,7 @@
     "build": "eleventy"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.8"
+    "@11ty/eleventy": "3.1.8",
+    "leaflet": "^1.9.4"
   }
 }

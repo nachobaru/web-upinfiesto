@@ -22,6 +22,11 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/estilos.css">
   <script src="/assets/js/main.js" defer></script>
+  {% if conMapa %}
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/assets/js/mapa.js" defer></script>
+  {% endif %}
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>

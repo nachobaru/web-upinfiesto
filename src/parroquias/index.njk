@@ -6,6 +6,7 @@ entradilla: La Unidad Pastoral de Infiesto reúne las parroquias del concejo de 
 subsecciones:
   - { id: listado, titulo: Listado }
   - { id: mapa, titulo: Mapa }
+conMapa: true
 ---
 {% import "macros.njk" as m %}
 
@@ -35,6 +36,11 @@ subsecciones:
 </section>
 
 <section id="mapa" class="seccion">
-  <h2>Mapa</h2>
-  {{ m.pendiente("Mapa del concejo con la ubicación de cada iglesia.") }}
+  <h2>Mapa de las iglesias</h2>
+  <p>Pulse sobre una iglesia para ver su nombre y entrar en la página de la parroquia. Con los botones <strong>+</strong> y <strong>−</strong> se acerca o se aleja el mapa.</p>
+  {{ m.mapa(parroquias) }}
+  <p class="mapa__leyenda">
+    <span><span class="mapa__muestra" aria-hidden="true"></span> Iglesia</span>
+    <span><span class="mapa__muestra mapa__muestra--aprox" aria-hidden="true"></span> Situación aproximada (centro del pueblo)</span>
+  </p>
 </section>

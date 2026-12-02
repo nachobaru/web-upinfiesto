@@ -8,6 +8,9 @@
   "historia": "",
   "direccion": "",
   "mapa": "",
+  "lat": 43.36289,
+  "lon": -5.41529,
+  "ubicacionAproximada": false,
   "foto": "",
   "fotoCredito": ""
 }

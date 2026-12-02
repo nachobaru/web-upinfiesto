@@ -118,6 +118,18 @@ content:
         label: Enlace de Google Maps
         description: "Opcional. En Google Maps, abre la iglesia y pulsa Compartir → Copiar enlace. Si se deja vacío, la web busca la iglesia por su nombre."
         type: string
+      - name: lat
+        label: Latitud (mapa)
+        description: "Para situar la iglesia en el mapa. En Google Maps, pulsa con el botón derecho sobre la iglesia y copia el primer número, por ejemplo 43.34755."
+        type: number
+      - name: lon
+        label: Longitud (mapa)
+        description: "El segundo número, que en Piloña empieza por -5, por ejemplo -5.36453."
+        type: number
+      - name: ubicacionAproximada
+        label: Situación aproximada
+        description: Márcalo si la posición es solo el centro del pueblo y no la iglesia exacta. Desmárcalo al corregirla.
+        type: boolean
       - name: foto
         label: Foto
         description: Mejor en horizontal. Que sea propia o con permiso del autor.

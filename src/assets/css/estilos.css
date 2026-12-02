@@ -66,68 +66,6 @@
   --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-/* Modo oscuro: si el visitante lo elige con el botón, o si su sistema está en oscuro y no ha elegido nada. */
-:root[data-tema="oscuro"] {
-  --fondo: #0d1713;
-  --superficie: #13201a;
-  --tinta: #ebe8dc;
-  --tinta-suave: #aab5ad;
-  --linea: #2a3a32;
-  --verde: #9fd0b4;
-  --verde-oscuro: #cfe6d7;
-  --verde-claro: #182a21;
-  --verde-medio: #22392d;
-  --oro: #d9ad52;
-  --oro-texto: #e2bd6c;
-  --oro-claro: #2e2715;
-  --borrador-fondo: #2e2715;
-  --pendiente-fondo: #262113;
-  --pendiente-borde: #7d6a33;
-  --cristal: rgb(19 32 26 / .94);
-  --banda: #091510;
-  --banda-texto: #ebe8dc;
-  --banda-suave: #9fb0a5;
-  --monte-3: #0f2119;
-  --monte-2: #122a1f;
-  --iglesia: #a88435;
-  --sombra: 0 1px 2px rgb(0 0 0 / .3);
-  --sombra-alta: 0 18px 40px -14px rgb(0 0 0 / .6);
-  --boton-texto: #0b1a12;
-  --boton-hover: #cfe6d7;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) {
-    --fondo: #0d1713;
-    --superficie: #13201a;
-    --tinta: #ebe8dc;
-    --tinta-suave: #aab5ad;
-    --linea: #2a3a32;
-    --verde: #9fd0b4;
-    --verde-oscuro: #cfe6d7;
-    --verde-claro: #182a21;
-    --verde-medio: #22392d;
-    --oro: #d9ad52;
-    --oro-texto: #e2bd6c;
-    --oro-claro: #2e2715;
-    --borrador-fondo: #2e2715;
-    --pendiente-fondo: #262113;
-    --pendiente-borde: #7d6a33;
-    --cristal: rgb(19 32 26 / .94);
-    --banda: #091510;
-    --banda-texto: #ebe8dc;
-    --banda-suave: #9fb0a5;
-    --monte-3: #0f2119;
-    --monte-2: #122a1f;
-    --iglesia: #a88435;
-    --sombra: 0 1px 2px rgb(0 0 0 / .3);
-    --sombra-alta: 0 18px 40px -14px rgb(0 0 0 / .6);
-    --boton-texto: #0b1a12;
-    --boton-hover: #cfe6d7;
-    color-scheme: dark;
-}
-}
-
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -198,21 +136,6 @@ img { max-width: 100%; height: auto; display: block; }
   .marca__texto { padding-left: .7rem; }
   .marca__nombre { font-size: 1.12rem; }
   .marca__pre { font-size: .8rem; }
-}
-
-.boton-tema {
-  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; flex: none;
-  border-radius: 50%; border: 1px solid var(--linea); background: var(--superficie); color: var(--verde); cursor: pointer;
-  transition: background .2s, border-color .2s;
-}
-.boton-tema:hover { border-color: var(--verde); background: var(--verde-claro); }
-.boton-tema svg { width: 1.3rem; height: 1.3rem; }
-.boton-tema .icono-sol { display: none; }
-:root[data-tema="oscuro"] .boton-tema .icono-sol { display: block; }
-:root[data-tema="oscuro"] .boton-tema .icono-luna { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) .boton-tema .icono-sol { display: block; }
-  :root:not([data-tema="claro"]) .boton-tema .icono-luna { display: none; }
 }
 
 /* Pestañas: barra verde pino fija arriba; la sección actual se marca con un filete dorado. */
@@ -562,7 +485,6 @@ a.lugar:hover { background: var(--verde-medio); border-color: var(--verde); colo
   background: #0e3b29; border: 3px solid #c4922e;
 }
 .mapa__muestra--aprox { background: #fffefa; border: 3px dashed #1c5a3f; }
-:root[data-tema="oscuro"] .mapa__muestra--aprox { border-color: #9fd0b4; }
 
 /* Marcas: círculo verde pino con la iglesia en oro (los colores del logo). */
 .marca-iglesia {
@@ -608,8 +530,3 @@ a.lugar:hover { background: var(--verde-medio); border-color: var(--verde); colo
 }
 .mapa .leaflet-control-attribution { font-size: .8rem; }
 
-/* Modo oscuro: el mapa se atenúa un poco para no deslumbrar. */
-:root[data-tema="oscuro"] .mapa .leaflet-tile-pane { filter: brightness(.82) contrast(1.05); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) .mapa .leaflet-tile-pane { filter: brightness(.82) contrast(1.05); }
-}

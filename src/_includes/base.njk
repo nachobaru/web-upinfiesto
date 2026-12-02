@@ -6,7 +6,7 @@
   <title>{% if seccion == "inicio" %}{{ site.nombre }}{% else %}{{ title }} · {{ site.nombre }}{% endif %}</title>
   <meta name="description" content="{{ descripcion or site.descripcion }}">
   {% if site.borrador %}<meta name="robots" content="noindex, nofollow">{% endif %}
-  <meta name="theme-color" content="#2e6a50">
+  <meta name="theme-color" content="#0e3b29">
   <script>
     // Aplica el tema elegido antes de pintar la página, para que no parpadee.
     try { var t = localStorage.getItem("tema"); if (t === "claro" || t === "oscuro") document.documentElement.dataset.tema = t; } catch (e) {}
@@ -18,7 +18,7 @@
     }
   </script>
   <link rel="preload" href="/assets/fuentes/figtree.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fuentes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fuentes/libre-baskerville-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/estilos.css">
   <script src="/assets/js/main.js" defer></script>
@@ -36,10 +36,10 @@
   <header class="cabecera">
     <div class="contenedor cabecera__fila">
       <a class="marca" href="/">
-        {{ m.iglesia("marca__icono") }}
+        <img class="marca__logo" src="/assets/img/logo-240.webp" srcset="/assets/img/logo-240.webp 240w, /assets/img/logo-480.webp 480w" sizes="140px" width="240" height="135" alt="">
         <span class="marca__texto">
-          <span class="marca__pre">Unidad Pastoral</span>
-          <span class="marca__nombre">Infiesto</span>
+          <span class="marca__nombre">Unidad Pastoral de Infiesto</span>
+          <span class="marca__pre">Archidiócesis de Oviedo</span>
         </span>
       </a>
       <button class="boton-tema" type="button" id="boton-tema" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">
@@ -85,6 +85,7 @@
   <footer class="pie">
     <div class="contenedor pie__rejilla">
       <div>
+        <img class="pie__logo" src="/assets/img/logo-480.webp" width="480" height="271" alt="" loading="lazy">
         <p class="pie__nombre">{{ site.nombre }}</p>
         <p>{{ site.lema }} · Archidiócesis de Oviedo</p>
       </div>

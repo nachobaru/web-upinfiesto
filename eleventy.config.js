@@ -7,6 +7,12 @@ export default function (eleventyConfig) {
   // Añade el prefijo de GitHub Pages (/web-upinfiesto/) a todos los enlaces.
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPassthroughCopy("src/assets");
+  // Leaflet (mapa de las iglesias), servido desde la propia web: sin CDN ni claves.
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/leaflet/dist/leaflet.js": "assets/vendor/leaflet/leaflet.js",
+    "node_modules/leaflet/dist/leaflet.css": "assets/vendor/leaflet/leaflet.css",
+    "node_modules/leaflet/LICENSE": "assets/vendor/leaflet/LICENSE.txt",
+  });
   eleventyConfig.addWatchTarget("contenido/");
 
   eleventyConfig.addFilter("diaNombre", (dia) => DIAS[dia]?.nombre ?? dia);

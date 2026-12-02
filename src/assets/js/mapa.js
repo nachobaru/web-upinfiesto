@@ -64,10 +64,10 @@
     });
 
     if (una) mapa.setView(puntos[0], Number(caja.dataset.zoom) || 15);
-    else mapa.fitBounds(puntos, { padding: [36, 36] });
+    else mapa.fitBounds(puntos, { padding: [18, 18] });
 
     // Con muchas iglesias juntas, los nombres se pisan: se ocultan si el mapa está muy alejado.
-    const ajustarRotulos = () => caja.classList.toggle("mapa--lejos", !una && mapa.getZoom() < 12);
+    const ajustarRotulos = () => caja.classList.toggle("mapa--lejos", !una && mapa.getZoom() < 11.5);
     mapa.on("zoomend", ajustarRotulos);
     ajustarRotulos();
   });
